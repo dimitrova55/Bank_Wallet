@@ -10,7 +10,6 @@ import java.util.UUID;
 @AllArgsConstructor
 @Getter
 @Setter
-@Builder
 @Table(name = "wallets")
 public class Wallet {
 
