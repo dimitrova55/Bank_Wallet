@@ -15,9 +15,9 @@ public class ExchangeRateService {
     private String apiKey;
     // private final RestTemplate restTemplate;
 
-    public Double getUsdToEurRate() {
+    public Double getUsdToEurRate(String currency) {
 
-        String urlStr = "https://v6.exchangerate-api.com/v6/" + apiKey + "/latest/USD";
+        String urlStr = "https://v6.exchangerate-api.com/v6/" + apiKey + "/latest/" + currency;
         RestTemplate restTemplate = new RestTemplate();
 
         try {

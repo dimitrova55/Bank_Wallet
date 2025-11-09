@@ -32,8 +32,8 @@ public class WalletService {
         Double currentBalance = user.getWallet().getBalance();
 
 
-        if(depositDto.getCurrency().equals("USD")){
-            Double usdEuroRate = exchangeRateService.getUsdToEurRate();
+        if(!depositDto.getCurrency().equals("EUR")){
+            Double usdEuroRate = exchangeRateService.getUsdToEurRate(depositDto.getCurrency());
             Double euroDeposit = depositDto.getAmount() * usdEuroRate;
             Double newBalance = currentBalance + euroDeposit;
             user.getWallet().setBalance(newBalance);
