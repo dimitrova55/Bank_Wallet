@@ -34,7 +34,7 @@ public class WalletController {
     }
 
     @PutMapping("/transfer")
-    public ResponseEntity<Void> withdrawMoney(@RequestBody MoneyTransferDto moneyTransferDto){
+    public ResponseEntity<Void> transferMoney(@RequestBody MoneyTransferDto moneyTransferDto){
         walletService.transferMoney(moneyTransferDto);
         return ResponseEntity.noContent().build();
     }

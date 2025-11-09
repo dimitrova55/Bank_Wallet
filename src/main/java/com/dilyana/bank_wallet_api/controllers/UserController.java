@@ -4,7 +4,6 @@ import com.dilyana.bank_wallet_api.dtos.UserDto;
 import com.dilyana.bank_wallet_api.dtos.UserDtoResponse;
 import com.dilyana.bank_wallet_api.entities.User;
 import com.dilyana.bank_wallet_api.services.UserService;
-import lombok.AllArgsConstructor;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;

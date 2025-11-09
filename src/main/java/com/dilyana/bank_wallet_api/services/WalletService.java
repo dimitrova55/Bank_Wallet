@@ -24,7 +24,7 @@ public class WalletService {
     public void depositMoney(DepositDto depositDto) {
 
         if(depositDto.getAmount() == null || depositDto.getAmount() <= 0){
-            throw new IllegalArgumentException("Deposit amount must be positive.");
+            throw new IllegalArgumentException("Invalid amount.");
         }
 
         User user = userRepository.findUserByUsername(depositDto.getUsername())
@@ -44,7 +44,7 @@ public class WalletService {
         Double currentBalance = user.getWallet().getBalance();
 
         if(depositDto.getAmount() == null || depositDto.getAmount() <= 0){
-            throw new IllegalArgumentException("Withdraw amount must be positive.");
+            throw new IllegalArgumentException("Invalid amount.");
         } else if (depositDto.getAmount() > currentBalance) {
             throw new IllegalArgumentException("Insufficient balance.");
         }
@@ -67,7 +67,7 @@ public class WalletService {
         Double userToCurrentBalance = userTo.getWallet().getBalance();
 
         if(moneyTransferDto.getAmount() == null || moneyTransferDto.getAmount() <= 0){
-            throw new IllegalArgumentException("Withdraw amount must be positive.");
+            throw new IllegalArgumentException("Invalid amount.");
         } else if (moneyTransferDto.getAmount() > userFromCurrentBalance) {
             throw new IllegalArgumentException("Insufficient balance.");
         }
