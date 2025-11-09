@@ -10,8 +10,6 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import javax.management.RuntimeErrorException;
-import java.util.Optional;
 
 @Service
 @RequiredArgsConstructor
@@ -19,6 +17,7 @@ public class WalletService {
 
     private final UserRepository userRepository;
     private final WalletRepository walletRepository;
+    private final ExchangeRateService exchangeRateService;
 
     @Transactional
     public void depositMoney(DepositDto depositDto) {
@@ -31,8 +30,18 @@ public class WalletService {
                 .orElseThrow(() -> new EntityNotFoundException("User not found."));
 
         Double currentBalance = user.getWallet().getBalance();
-        Double newBalance = currentBalance + depositDto.getAmount();
-        user.getWallet().setBalance(newBalance);
+
+
+        if(depositDto.getCurrency().equals("USD")){
+            Double usdEuroRate = exchangeRateService.getUsdToEurRate();
+            Double euroDeposit = depositDto.getAmount() * usdEuroRate;
+            Double newBalance = currentBalance + euroDeposit;
+            user.getWallet().setBalance(newBalance);
+        }
+        else {
+            Double newBalance = currentBalance + depositDto.getAmount();
+            user.getWallet().setBalance(newBalance);
+        }
     }
 
     @Transactional
